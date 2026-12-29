@@ -35,8 +35,8 @@ A simple task manager for personal and business life, organized by the PARA meth
 | T9 | Overdue and due-soon (0 to 2 days) highlighting |
 | T10 | Notes that expand and collapse |
 | T11 | Clickable email and phone |
-| T12 | Pick a project, area or resource topic from a list, or add a new one; the Projects, Areas and Resources tabs filter by name |
-| T13 | Manage projects, areas and resource topics: add, rename and delete names without deleting tasks |
+| T12 | Pick a project, area, resource or archive name from a list, or add a new one; the Projects, Areas, Resources and Archives tabs filter by name |
+| T13 | Manage project, area, resource and archive names: add, rename and delete names without deleting tasks |
 
 ### Ease of use (added ideas)
 | ID | Requirement |

@@ -29,7 +29,7 @@ import { errorReason } from '@/lib/errors';
 import { namesInUse, plural } from '@/lib/tasks';
 
 export default function ProjectsPage() {
-  usePageTitle('Projects, areas and topics | TaskFlow');
+  usePageTitle('Projects, areas, resources and archives | TaskFlow');
   const qc = useQueryClient();
   const tasks = useListTasks();
   const saved = useListProjects();
@@ -44,7 +44,7 @@ export default function ProjectsPage() {
   const busy = create.isPending || rename.isPending || remove.isPending;
 
   const names = useMemo(() => namesInUse(tasks.data ?? [], saved.data), [tasks.data, saved.data]);
-  const all = [...names.projects, ...names.areas, ...names.resources, ...names.other];
+  const all = [...names.projects, ...names.areas, ...names.resources, ...names.archives, ...names.other];
   const count = (name: string) => (tasks.data ?? []).filter((t) => t.project.trim() === name).length;
 
   async function run(action: () => Promise<unknown>, done: string) {
@@ -85,14 +85,15 @@ export default function ProjectsPage() {
   const groups = [
     ['Projects', names.projects],
     ['Areas', names.areas],
-    ['Resource topics', names.resources],
+    ['Resources', names.resources],
+    ['Archives', names.archives],
     ['Other names', names.other],
   ] as const;
   const error = tasks.error ?? saved.error;
 
   return (
     <>
-      <PageHeading title="Projects, areas and topics">
+      <PageHeading title="Projects, areas, resources and archives">
         These are the names in the dropdown on your tasks. Renaming or deleting one never deletes a task.
       </PageHeading>
 
@@ -122,7 +123,8 @@ export default function ProjectsPage() {
             <select value={kind} onChange={(e) => setKind(e.target.value as ProjectNameKind)} aria-label="Type" className="field sm:!w-auto" data-testid="select-new-kind">
               <option value="project">Project</option>
               <option value="area">Area</option>
-              <option value="resource">Resource topic</option>
+              <option value="resource">Resource</option>
+              <option value="archive">Archive</option>
             </select>
             <Button type="submit" disabled={busy || !newName.trim()} data-testid="button-add-name">Add</Button>
           </form>

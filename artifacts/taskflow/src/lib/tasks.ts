@@ -48,10 +48,11 @@ export interface Names {
   projects: string[];
   areas: string[];
   resources: string[];
+  archives: string[];
   other: string[];
 }
 
-/** Every project, area or resource topic name, grouped by the tasks that carry it. */
+/** Every project, area, resource or archive name, grouped by the tasks that carry it. */
 export function namesInUse(tasks: Task[], saved: ProjectName[] = []): Names {
   const found = new Map<string, Set<string>>();
   for (const s of saved) found.set(s.name, new Set());
@@ -60,7 +61,7 @@ export function namesInUse(tasks: Task[], saved: ProjectName[] = []): Names {
     const name = t.project.trim();
     if (name) found.set(name, (found.get(name) ?? new Set()).add(t.para_category));
   }
-  const names: Names = { projects: [], areas: [], resources: [], other: [] };
+  const names: Names = { projects: [], areas: [], resources: [], archives: [], other: [] };
   for (const [name, buckets] of [...found].sort(([a], [b]) => a.localeCompare(b))) {
     const kind =
       chosen.get(name) ??
@@ -70,10 +71,13 @@ export function namesInUse(tasks: Task[], saved: ProjectName[] = []): Names {
           ? 'area'
           : buckets.has('30_Resources')
             ? 'resource'
-            : null);
+            : buckets.has('40_Archives')
+              ? 'archive'
+              : null);
     if (kind === 'project') names.projects.push(name);
     else if (kind === 'area') names.areas.push(name);
     else if (kind === 'resource') names.resources.push(name);
+    else if (kind === 'archive') names.archives.push(name);
     else names.other.push(name);
   }
   return names;

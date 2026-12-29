@@ -196,6 +196,7 @@ export const ProjectNameKind = {
   project: 'project',
   area: 'area',
   resource: 'resource',
+  archive: 'archive',
 } as const;
 
 export interface ProjectName {
