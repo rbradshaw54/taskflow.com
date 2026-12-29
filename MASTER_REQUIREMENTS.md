@@ -80,6 +80,7 @@ Effort: Small, Medium or Large, relative to each other.
 | R5 | Recently deleted (30 days) | Recovers mistakes after Undo has gone | Medium |
 | R13 | Morning suggestions: a suggested group of tasks and/or top 3 projects (details below) | Decides where to start, without reading the whole list | Large |
 | R14 | Affirmation message at each log in, such as "Leave your mark on the world" | Starts each visit on an encouraging note | Small |
+| R15 | Contacts with categories (personal, business, colleague, contractor and others); pick a contact on a task and filter by category. Builds on R6 | Keeps people organized and quick to find | Medium |
 
 #### R13: Morning suggestions
 
