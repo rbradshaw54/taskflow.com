@@ -82,17 +82,19 @@ export default function BackupPage() {
       fail('It could not be read. Please choose a .json file exported from TaskFlow.');
       return;
     }
-    if (!Array.isArray(parsed)) {
+    // Accept a bare list, or an object that holds the list under "tasks".
+    const list = Array.isArray(parsed) ? parsed : (parsed as { tasks?: unknown } | null)?.tasks;
+    if (!Array.isArray(list)) {
       fail('It does not contain a list of tasks. Please choose a file exported from TaskFlow.');
       return;
     }
-    const good = parsed.map(readBackupItem).filter((t) => t !== null);
+    const good = list.map(readBackupItem).filter((t) => t !== null);
     if (good.length === 0) {
       fail('There are no tasks in this file.');
     } else if (good.length > MAX_IMPORT) {
       fail(`It has ${plural(good.length, 'task')}. You can import up to ${MAX_IMPORT.toLocaleString()} at a time.`);
     } else {
-      setPicked({ name: file.name, tasks: good, unreadable: parsed.length - good.length });
+      setPicked({ name: file.name, tasks: good, unreadable: list.length - good.length });
     }
   }
 
