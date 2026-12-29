@@ -1,0 +1,52 @@
+import { shadcn } from '@clerk/themes';
+
+import { basePath } from '@/lib/paths';
+
+export const clerkAppearance = {
+  theme: shadcn,
+  cssLayerName: 'clerk',
+  options: {
+    logoPlacement: 'inside' as const,
+    logoLinkUrl: basePath || '/',
+    logoImageUrl: `${window.location.origin}${basePath}/logo.svg`,
+  },
+  variables: {
+    colorPrimary: 'hsl(318 40% 26%)',
+    colorForeground: 'hsl(315 28% 16%)',
+    colorMutedForeground: 'hsl(315 11% 35%)',
+    colorDanger: 'hsl(8 62% 40%)',
+    colorBackground: 'hsl(50 36% 98%)',
+    colorInput: 'hsl(50 36% 98%)',
+    colorInputForeground: 'hsl(315 28% 16%)',
+    colorNeutral: 'hsl(315 28% 16%)',
+    fontFamily: "'Atkinson Hyperlegible Next', 'Trebuchet MS', sans-serif",
+    borderRadius: '0.625rem',
+  },
+  elements: {
+    rootBox: 'w-full flex justify-center',
+    cardBox: 'bg-card rounded-2xl w-[440px] max-w-full overflow-hidden shadow-sheet',
+    card: '!shadow-none !border-0 !bg-transparent !rounded-none',
+    footer: '!shadow-none !border-0 !bg-transparent !rounded-none',
+    headerTitle: 'font-serif text-2xl font-normal text-foreground',
+    headerSubtitle: 'text-base text-muted-foreground',
+    socialButtonsBlockButtonText: 'font-semibold text-foreground',
+    formFieldLabel: 'text-sm font-medium text-foreground',
+    footerActionLink: 'font-semibold text-primary underline underline-offset-4',
+    footerActionText: 'text-muted-foreground',
+    dividerText: 'text-muted-foreground',
+    identityPreviewEditButton: 'text-primary',
+    formFieldSuccessText: 'text-foreground',
+    alertText: 'text-late-foreground',
+    logoBox: 'h-14 justify-center',
+    logoImage: 'h-14 w-14',
+    socialButtonsBlockButton: 'min-h-11 border border-input/60 bg-card',
+    formButtonPrimary: 'min-h-11 bg-primary text-base font-semibold text-primary-foreground shadow-none',
+    formFieldInput: 'min-h-11 border border-input/60 bg-card text-base text-foreground',
+    footerAction: 'justify-center',
+    dividerLine: 'bg-border',
+    alert: 'border border-late-foreground/30 bg-late',
+    otpCodeFieldInput: 'border border-input/60 bg-card text-foreground',
+    formFieldRow: 'gap-4',
+    main: 'gap-6',
+  },
+};

@@ -1,0 +1,226 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /me:
+    get:
+      operationId: getMe
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Me" }
+  /tasks:
+    get:
+      operationId: listTasks
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Task" } }
+    post:
+      operationId: createTask
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TaskInput" }
+      responses:
+        "201":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Task" }
+    delete:
+      operationId: clearTasks
+      responses:
+        "204": { description: Done }
+  /tasks/import:
+    post:
+      operationId: importTasks
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ImportInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ImportResult" }
+  /tasks/{id}:
+    put:
+      operationId: updateTask
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TaskInput" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Task" }
+    delete:
+      operationId: deleteTask
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "204": { description: Done }
+  /admin/overview:
+    get:
+      operationId: getAdminOverview
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminOverview" }
+  /admin/users:
+    get:
+      operationId: listAdminUsers
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/AdminUser" } }
+  /admin/users/{id}:
+    patch:
+      operationId: updateAdminUser
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AdminUserUpdate" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminUser" }
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    Task:
+      type: object
+      required: [id, title, status, para_category, project, priority, dueDate, url, delegatedTo, contactName, contactEmail, contactPhone, notes, pinned, onHold, createdAt]
+      properties:
+        id: { type: string }
+        createdAt: { type: string, format: date-time }
+        title: { type: string, minLength: 1, maxLength: 1000 }
+        status: { type: string, enum: [Doing, Done] }
+        para_category: { type: string, enum: [00_Inbox, 10_Projects, 20_Areas, 30_Resources, 40_Archives] }
+        project: { type: string }
+        priority: { type: string, enum: [High, Medium, Low] }
+        dueDate: { type: string, description: "YYYY-MM-DD or empty" }
+        url: { type: string }
+        delegatedTo: { type: string }
+        contactName: { type: string }
+        contactEmail: { type: string }
+        contactPhone: { type: string }
+        notes: { type: string }
+        pinned: { type: boolean }
+        onHold: { type: boolean }
+    TaskInput:
+      type: object
+      required: [title, status, para_category, project, priority, dueDate, url, delegatedTo, contactName, contactEmail, contactPhone, notes, pinned, onHold]
+      properties:
+        id: { type: string, description: "Only used on create, to restore a just-deleted task" }
+        title: { type: string, minLength: 1, maxLength: 1000 }
+        status: { type: string, enum: [Doing, Done] }
+        para_category: { type: string, enum: [00_Inbox, 10_Projects, 20_Areas, 30_Resources, 40_Archives] }
+        project: { type: string }
+        priority: { type: string, enum: [High, Medium, Low] }
+        dueDate: { type: string, description: "YYYY-MM-DD or empty" }
+        url: { type: string }
+        delegatedTo: { type: string }
+        contactName: { type: string }
+        contactEmail: { type: string }
+        contactPhone: { type: string }
+        notes: { type: string }
+        pinned: { type: boolean }
+        onHold: { type: boolean }
+    ImportInput:
+      type: object
+      required: [mode, tasks]
+      properties:
+        mode: { type: string, enum: [replace, merge] }
+        tasks: { type: array, maxItems: 5000, items: { type: object, additionalProperties: true } }
+    ImportResult:
+      type: object
+      required: [imported, skipped]
+      properties:
+        imported: { type: integer }
+        skipped: { type: integer }
+    Me:
+      type: object
+      required: [id, email, name, role]
+      properties:
+        id: { type: string }
+        email: { type: string }
+        name: { type: string }
+        role: { type: string, enum: [admin, user] }
+    AdminOverview:
+      type: object
+      required: [totalUsers, activeUsersLast7Days, disabledUsers, totalTasks, openTasks]
+      properties:
+        totalUsers: { type: integer }
+        activeUsersLast7Days: { type: integer }
+        disabledUsers: { type: integer }
+        totalTasks: { type: integer }
+        openTasks: { type: integer }
+    AdminUser:
+      type: object
+      required: [id, email, name, role, disabled, taskCount, createdAt, lastSeenAt]
+      properties:
+        id: { type: string }
+        email: { type: string }
+        name: { type: string }
+        role: { type: string, enum: [admin, user] }
+        disabled: { type: boolean }
+        taskCount: { type: integer }
+        createdAt: { type: string, format: date-time }
+        lastSeenAt: { type: string, format: date-time }
+    AdminUserUpdate:
+      type: object
+      properties:
+        role: { type: string, enum: [admin, user] }
+        disabled: { type: boolean }

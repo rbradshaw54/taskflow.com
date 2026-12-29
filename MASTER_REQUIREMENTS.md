@@ -1,0 +1,108 @@
+# TaskFlow: Master Requirements List
+
+Features and roadmap. Last updated December 29, 2026.
+
+## 1. What TaskFlow is
+
+A simple task manager for personal and business life, organized by the PARA method. It links each task to the folder, person and contact details needed to get it done.
+
+**The promise:** add a task in seconds, see what needs attention, never lose anything.
+
+**What it is not:** a CRM or a project-management suite.
+
+## 2. Rules for every new feature
+
+1. Adding a basic task takes a title and the Enter key. Nothing else is required.
+2. Extra detail stays out of sight until asked for.
+3. Plain words, not software jargon.
+4. It works on a phone as well as a computer.
+5. Nothing is deleted without a way back or a clear warning.
+6. If a feature needs a manual to explain it, leave it out.
+
+## 3. Features in the first version
+
+### Tasks
+| ID | Requirement |
+|----|-------------|
+| T1 | Fields: title, status (Doing or Done), PARA bucket, project or area, priority, due date, folder link or local path, delegated to, contact name, email and phone, notes, pinned, on hold |
+| T2 | Views: Active, Pinned, On Hold, Done |
+| T3 | Filter by PARA bucket and priority at the same time |
+| T4 | Search titles, projects, people, contacts, notes and links |
+| T5 | Order: pinned first, then High, Medium, Low, then newest |
+| T6 | Separate collapsible "Delegated / Waiting on" section with a count |
+| T7 | Edit, mark done, hold, pin, archive and delete |
+| T8 | Web links open the folder; local Windows paths have a Copy button |
+| T9 | Overdue and due-soon (0 to 2 days) highlighting |
+| T10 | Notes that expand and collapse |
+| T11 | Clickable email and phone |
+
+### Ease of use (added ideas)
+| ID | Requirement |
+|----|-------------|
+| E1 | Quick capture, with other fields under "More details" |
+| E2 | At-a-glance line: overdue, due soon, waiting on others |
+| E3 | Undo after deleting a task |
+| E4 | Keyboard shortcuts: `/` search, `n` new task, `Esc` cancel editing |
+| E5 | Short built-in help page, including what each PARA bucket means |
+| E6 | Clear messages when something fails to save |
+
+### Data safety
+| ID | Requirement |
+|----|-------------|
+| D1 | Tasks are stored in a PostgreSQL database, not in the browser |
+| D2 | Export a backup file at any time |
+| D3 | Import backups from the old browser version, replacing the list or adding to it |
+| D4 | Clear all tasks, with confirmation |
+
+### Accounts and admin
+| ID | Requirement |
+|----|-------------|
+| A1 | Sign in required; each person sees only their own tasks |
+| A2 | The first account created becomes the admin |
+| A3 | Admin sees totals: people, recent activity, task counts |
+| A4 | Admin can turn a person's access off and on |
+| A5 | Admin can make or remove other admins |
+| A6 | Admins cannot read other people's tasks, and cannot change their own access |
+
+## 4. Roadmap
+
+Effort: Small, Medium or Large, relative to each other.
+
+### Next: highest value for the least complexity
+| ID | Feature | Why it helps | Effort |
+|----|---------|--------------|--------|
+| R1 | Recurring tasks (weekly, monthly, yearly) | Ongoing responsibilities in Areas stop being retyped | Medium |
+| R2 | "Today" view: overdue, due today and pinned | One screen answers "what do I do now?" | Small |
+| R3 | Install on phone home screen | Opens like an app, no app store | Small |
+| R4 | Follow-up date for delegated tasks | Reminds you to chase people | Small |
+| R5 | Recently deleted (30 days) | Recovers mistakes after Undo has gone | Medium |
+
+### Later
+| ID | Feature | Why it helps | Effort |
+|----|---------|--------------|--------|
+| R6 | Saved contacts, pick from a list | Update a phone number once for all linked tasks | Medium |
+| R7 | Project suggestions while typing | Avoids two spellings of one project | Small |
+| R8 | Personal / Business tags | Separates contexts as the list grows | Small |
+| R9 | Weekly email summary | Brings you back without checking | Medium |
+| R10 | Weekly review screen | Clear the Inbox and archive finished work | Medium |
+| R11 | Email a task into the Inbox | Capture from anywhere | Large |
+| R12 | Calendar feed of due dates | Deadlines appear in your existing calendar | Medium |
+
+### Only if people ask
+- Sharing a project with another person
+- File attachments (folder links cover this today)
+
+### Deliberately left out
+Gantt charts, time tracking, custom fields, sales pipelines and complex permissions.
+
+## 5. Managing TaskFlow
+
+- **Weekly:** nothing required.
+- **Monthly:** each person exports a backup. Check the Admin page for accounts you don't recognize.
+- **After publishing:** sign up first, so the admin account is yours. The published site has its own accounts and data, separate from the preview.
+
+## 6. Open questions
+
+1. Is TaskFlow just for you, a few people you know, or the public? Public use would also need a privacy policy and terms.
+2. Should anyone be able to sign up, or only people you invite?
+3. Will it be free or paid?
