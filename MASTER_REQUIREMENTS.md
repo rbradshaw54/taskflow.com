@@ -78,6 +78,7 @@ Effort: Small, Medium or Large, relative to each other.
 | R4 | Follow-up date for delegated tasks | Reminds you to chase people | Small |
 | R5 | Recently deleted (30 days) | Recovers mistakes after Undo has gone | Medium |
 | R13 | Morning suggestions: a suggested group of tasks and/or top 3 projects (details below) | Decides where to start, without reading the whole list | Large |
+| R14 | Affirmation message at each log in, such as "Leave your mark on the world" | Starts each visit on an encouraging note | Small |
 
 #### R13: Morning suggestions
 

@@ -6,13 +6,13 @@ id = "Z2iR42SPdXQ8d4Ne6nEWy"
 uri = "file://MASTER_REQUIREMENTS.md"
 type = "text"
 title = "TaskFlow Master Requirements List"
-description = "Adds project and area picking"
+description = "Adds log-in affirmation message (R14)"
 logical_id = "105e778a-8864-41c6-9c2f-c34257a42a47"
-content_hash = "sha256:e1edb4562b177b941eab1de1f660fd9294ef6adbf1ce9770014b7792c391fcc2"
-size = 6077
-mtime_ms = 1798585034111
-storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:496c02e6-2037-4300-b188-217a080af729/105e778a-8864-41c6-9c2f-c34257a42a47/78ef774f-1386-41f9-88a7-88c664011b35"
-storage_version_token = "1798585200039218"
+content_hash = "sha256:b0310e2ea899eecfaedb07bab64a98b364cf4fe592f31f77c2c8b28b01ea44aa"
+size = 6213
+mtime_ms = 1798585381288
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:496c02e6-2037-4300-b188-217a080af729/105e778a-8864-41c6-9c2f-c34257a42a47/d10d33dd-ff12-4965-befe-df4444c6c7ed"
+storage_version_token = "1798585381616960"
 content_type = "text/markdown"
 
 [[outputs]]
