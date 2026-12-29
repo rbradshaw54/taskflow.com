@@ -6,13 +6,13 @@ id = "Z2iR42SPdXQ8d4Ne6nEWy"
 uri = "file://MASTER_REQUIREMENTS.md"
 type = "text"
 title = "TaskFlow Master Requirements List"
-description = "Features, roadmap, management notes and open questions"
+description = "Now includes morning suggestions (R13)"
 logical_id = "105e778a-8864-41c6-9c2f-c34257a42a47"
-content_hash = "sha256:f21a19c7c31fd87ad7ba449ca026b8084564090b4040082457cbc61b2c9472ec"
-size = 4966
-mtime_ms = 1798567800183
-storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:496c02e6-2037-4300-b188-217a080af729/105e778a-8864-41c6-9c2f-c34257a42a47/cd2335e3-90bb-4504-a891-b42e3a4e8fa1"
-storage_version_token = "1798568186571760"
+content_hash = "sha256:5d23c5b45c9e495f06bccb66212a6c92effa2bdb89d56bd1527f423415862100"
+size = 6058
+mtime_ms = 1798580598756
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:496c02e6-2037-4300-b188-217a080af729/105e778a-8864-41c6-9c2f-c34257a42a47/89fb7253-d69c-458d-9f8f-198a0e95b17f"
+storage_version_token = "1798580599114388"
 content_type = "text/markdown"
 
 [[outputs]]

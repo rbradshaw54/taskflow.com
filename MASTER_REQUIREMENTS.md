@@ -76,6 +76,29 @@ Effort: Small, Medium or Large, relative to each other.
 | R3 | Install on phone home screen | Opens like an app, no app store | Small |
 | R4 | Follow-up date for delegated tasks | Reminds you to chase people | Small |
 | R5 | Recently deleted (30 days) | Recovers mistakes after Undo has gone | Medium |
+| R13 | Morning suggestions: a suggested group of tasks and/or top 3 projects (details below) | Decides where to start, without reading the whole list | Large |
+
+#### R13: Morning suggestions
+
+**Requirement:** each morning, TaskFlow looks through all open tasks and suggests a group of tasks to do and/or the top 3 projects to work on.
+
+**What it weighs**
+- Priority
+- Time needed to finish
+- Type of action, such as calling someone versus doing a task
+- Other signals, such as due date and pinned status
+
+**Proposed details**
+- Add two optional task fields: *time needed* (for example 15 minutes, 1 hour, half a day) and *type* (call, email, do, errand). Both can stay blank.
+- Group similar actions, such as all calls together.
+- Say briefly why each item was suggested.
+- Leave out done, on-hold and archived tasks. Show delegated tasks only as follow-ups.
+- Suggestions never change tasks. You can ignore or swap them.
+- Show them when you first open TaskFlow each day.
+
+**To decide:** simple scoring rules or AI; on screen only or also by email.
+
+**Related:** builds on R2 (Today view).
 
 ### Later
 | ID | Feature | Why it helps | Effort |
