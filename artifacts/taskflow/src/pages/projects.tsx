@@ -29,7 +29,7 @@ import { errorReason } from '@/lib/errors';
 import { namesInUse, plural } from '@/lib/tasks';
 
 export default function ProjectsPage() {
-  usePageTitle('Projects and areas | TaskFlow');
+  usePageTitle('Projects, areas and topics | TaskFlow');
   const qc = useQueryClient();
   const tasks = useListTasks();
   const saved = useListProjects();
@@ -44,7 +44,7 @@ export default function ProjectsPage() {
   const busy = create.isPending || rename.isPending || remove.isPending;
 
   const names = useMemo(() => namesInUse(tasks.data ?? [], saved.data), [tasks.data, saved.data]);
-  const all = [...names.projects, ...names.areas, ...names.other];
+  const all = [...names.projects, ...names.areas, ...names.resources, ...names.other];
   const count = (name: string) => (tasks.data ?? []).filter((t) => t.project.trim() === name).length;
 
   async function run(action: () => Promise<unknown>, done: string) {
@@ -85,13 +85,14 @@ export default function ProjectsPage() {
   const groups = [
     ['Projects', names.projects],
     ['Areas', names.areas],
+    ['Resource topics', names.resources],
     ['Other names', names.other],
   ] as const;
   const error = tasks.error ?? saved.error;
 
   return (
     <>
-      <PageHeading title="Projects and areas">
+      <PageHeading title="Projects, areas and topics">
         These are the names in the dropdown on your tasks. Renaming or deleting one never deletes a task.
       </PageHeading>
 
@@ -114,13 +115,14 @@ export default function ProjectsPage() {
               onChange={(e) => setNewName(e.target.value)}
               maxLength={1000}
               aria-label="New name"
-              placeholder="New project or area name"
+              placeholder="New name"
               className="field sm:flex-1"
               data-testid="input-new-name"
             />
             <select value={kind} onChange={(e) => setKind(e.target.value as ProjectNameKind)} aria-label="Type" className="field sm:!w-auto" data-testid="select-new-kind">
               <option value="project">Project</option>
               <option value="area">Area</option>
+              <option value="resource">Resource topic</option>
             </select>
             <Button type="submit" disabled={busy || !newName.trim()} data-testid="button-add-name">Add</Button>
           </form>

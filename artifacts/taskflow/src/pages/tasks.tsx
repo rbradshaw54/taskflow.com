@@ -94,7 +94,7 @@ export default function TasksPage({ me }: { me: Me }) {
 
   const { data: savedNames } = useListProjects();
   const names = useMemo(() => namesInUse(tasks, savedNames), [tasks, savedNames]);
-  const showNames = bucket === '10_Projects' || bucket === '20_Areas';
+  const showNames = bucket === '10_Projects' || bucket === '20_Areas' || bucket === '30_Resources';
 
   const { counts, bucketCounts, nameCounts, mine, waiting, total } = useMemo(() => {
     const nameCounts = new Map<string, number>();
@@ -423,7 +423,7 @@ export default function TasksPage({ me }: { me: Me }) {
               </label>
             </div>
             {showNames && nameCounts.length > 0 ? (
-              <div role="group" aria-label={bucket === '10_Projects' ? 'Project' : 'Area'} className="flex flex-wrap gap-2">
+              <div role="group" aria-label={bucket === '10_Projects' ? 'Project' : bucket === '20_Areas' ? 'Area' : 'Resource topic'} className="flex flex-wrap gap-2">
                 {[['', 'All'] as const, ...nameCounts.map(([n, c]) => [n, `${n} (${c})`] as const)].map(([value, label]) => (
                   <button
                     key={value || 'all'}

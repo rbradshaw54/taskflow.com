@@ -19,6 +19,12 @@ interface TaskFormProps {
 
 const NEW_PROJECT = '__new_project';
 const NEW_AREA = '__new_area';
+const NEW_TOPIC = '__new_topic';
+const NEW_HOME: Record<string, TaskParaCategory> = {
+  [NEW_PROJECT]: '10_Projects',
+  [NEW_AREA]: '20_Areas',
+  [NEW_TOPIC]: '30_Resources',
+};
 
 const hasDetails = (d: TaskInput) => !sameInput({ ...d, title: '' }, blankTask());
 
@@ -33,15 +39,15 @@ export function TaskForm({ mode, initial, onSubmit, onDraftChange, onCancel, tit
   const inputRef = titleRef ?? ownRef;
   const formRef = useRef<HTMLFormElement>(null);
 
-  const [adding, setAdding] = useState<typeof NEW_PROJECT | typeof NEW_AREA | null>(null);
-  const known = [...names.projects, ...names.areas, ...names.other];
+  const [adding, setAdding] = useState<string | null>(null);
+  const known = [...names.projects, ...names.areas, ...names.resources, ...names.other];
   // A name no task uses yet (being typed, or from a restored draft) is a new one.
   const isNew = adding !== null || (draft.project !== '' && !known.includes(draft.project));
 
   function pickName(value: string) {
-    if (value === NEW_PROJECT || value === NEW_AREA) {
+    if (value in NEW_HOME) {
       setAdding(value);
-      change({ project: '', para_category: value === NEW_PROJECT ? '10_Projects' : '20_Areas' });
+      change({ project: '', para_category: NEW_HOME[value] });
       return;
     }
     setAdding(null);
@@ -49,7 +55,9 @@ export function TaskForm({ mode, initial, onSubmit, onDraftChange, onCancel, tit
       ? '10_Projects'
       : names.areas.includes(value)
         ? '20_Areas'
-        : null;
+        : names.resources.includes(value)
+          ? '30_Resources'
+          : null;
     // Leave Resources and Archives where the person put them.
     const movable = ['00_Inbox', '10_Projects', '20_Areas'].includes(draft.para_category);
     change({ project: value, ...(home && movable ? { para_category: home } : {}) });
@@ -227,7 +235,7 @@ export function TaskForm({ mode, initial, onSubmit, onDraftChange, onCancel, tit
               data-testid={`input-${mode}-dueDate`}
             />
           </Field>
-          <Field label="Project or area" htmlFor={`${uid}-project`} className="sm:col-span-3">
+          <Field label="Project, area or topic" htmlFor={`${uid}-project`} className="sm:col-span-3">
             <select
               id={`${uid}-project`}
               value={adding ?? (isNew ? NEW_PROJECT : draft.project)}
@@ -239,6 +247,7 @@ export function TaskForm({ mode, initial, onSubmit, onDraftChange, onCancel, tit
               {[
                 ['Projects', names.projects],
                 ['Areas', names.areas],
+                ['Resource topics', names.resources],
                 ['Other names', names.other],
               ].map(([label, list]) =>
                 list.length > 0 ? (
@@ -251,6 +260,7 @@ export function TaskForm({ mode, initial, onSubmit, onDraftChange, onCancel, tit
               )}
               <option value={NEW_PROJECT}>+ New project...</option>
               <option value={NEW_AREA}>+ New area...</option>
+              <option value={NEW_TOPIC}>+ New resource topic...</option>
             </select>
             {isNew ? (
               <input
@@ -263,7 +273,9 @@ export function TaskForm({ mode, initial, onSubmit, onDraftChange, onCancel, tit
                   change({ project: e.target.value });
                 }}
                 aria-label="New name"
-                placeholder={adding === NEW_AREA ? 'Name of the new area' : 'Name of the new project'}
+                placeholder={
+                  adding === NEW_AREA ? 'Name of the new area' : adding === NEW_TOPIC ? 'Name of the new topic' : 'Name of the new project'
+                }
                 className="field mt-2"
                 data-testid={`input-${mode}-project`}
               />

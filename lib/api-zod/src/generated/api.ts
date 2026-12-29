@@ -226,7 +226,7 @@ export const listProjectsResponseNameMax = 1000;
 
 export const ListProjectsResponseItem = zod.object({
   "name": zod.string().min(listProjectsResponseNameMin).max(listProjectsResponseNameMax),
-  "kind": zod.enum(['project', 'area'])
+  "kind": zod.enum(['project', 'area', 'resource'])
 })
 export const ListProjectsResponse = zod.array(ListProjectsResponseItem)
 
@@ -238,7 +238,7 @@ export const createProjectBodyNameMax = 1000;
 
 export const CreateProjectBody = zod.object({
   "name": zod.string().min(createProjectBodyNameMin).max(createProjectBodyNameMax),
-  "kind": zod.enum(['project', 'area'])
+  "kind": zod.enum(['project', 'area', 'resource'])
 })
 
 export const CreateProjectResponse = zod.void()

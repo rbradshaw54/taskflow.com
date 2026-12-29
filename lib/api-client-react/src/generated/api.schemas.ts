@@ -195,6 +195,7 @@ export type ProjectNameKind = typeof ProjectNameKind[keyof typeof ProjectNameKin
 export const ProjectNameKind = {
   project: 'project',
   area: 'area',
+  resource: 'resource',
 } as const;
 
 export interface ProjectName {

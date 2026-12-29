@@ -44,7 +44,7 @@ export const projectsTable = pgTable(
   {
     userId: text("user_id").notNull().references(() => usersTable.id, { onDelete: "cascade" }),
     name: text("name").notNull(),
-    kind: text("kind", { enum: ["project", "area"] }).notNull(),
+    kind: text("kind", { enum: ["project", "area", "resource"] }).notNull(),
   },
   (t) => [primaryKey({ columns: [t.userId, t.name] })],
 );
