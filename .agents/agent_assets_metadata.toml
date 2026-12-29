@@ -28,3 +28,17 @@ mtime_ms = 1798580097606
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:496c02e6-2037-4300-b188-217a080af729/766af8bb-10f2-408a-bd01-158124fa17e4/35313434-bb22-4016-bcd0-a8ca6f186a25"
 storage_version_token = "1798580102589795"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "uWsXvKHEGWQ75hpixRs0Z"
+uri = "file://exports/TaskFlow_Master_Requirements.pdf"
+type = "pdf"
+title = "TaskFlow Master Requirements List (PDF)"
+description = "4-page PDF with all current requirements and roadmap items"
+logical_id = "fc787001-4daf-4c7d-a495-5ddf35d9076a"
+content_hash = "sha256:4ce736ddd55067996ee568f633615b051e907691cdd720a308a8483b2a108fbf"
+size = 114291
+mtime_ms = 1798586094973
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:496c02e6-2037-4300-b188-217a080af729/fc787001-4daf-4c7d-a495-5ddf35d9076a/90b0c2e6-9c8d-4ad6-8e78-658cad5294fb"
+storage_version_token = "1798586101421988"
+content_type = "application/pdf"
