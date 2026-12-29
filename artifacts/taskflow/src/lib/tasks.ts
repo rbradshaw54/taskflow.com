@@ -43,6 +43,28 @@ export const BUCKETS: {
   },
 ];
 
+export interface Names {
+  projects: string[];
+  areas: string[];
+  other: string[];
+}
+
+/** Every project or area name in use, grouped by the tasks that carry it. */
+export function namesInUse(tasks: Task[]): Names {
+  const found = new Map<string, Set<string>>();
+  for (const t of tasks) {
+    const name = t.project.trim();
+    if (name) found.set(name, (found.get(name) ?? new Set()).add(t.para_category));
+  }
+  const names: Names = { projects: [], areas: [], other: [] };
+  for (const [name, buckets] of [...found].sort(([a], [b]) => a.localeCompare(b))) {
+    if (buckets.has('10_Projects')) names.projects.push(name);
+    else if (buckets.has('20_Areas')) names.areas.push(name);
+    else names.other.push(name);
+  }
+  return names;
+}
+
 export const bucketOf = (value: string) =>
   BUCKETS.find((b) => b.value === value) ?? BUCKETS[0];
 

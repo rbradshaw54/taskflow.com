@@ -35,6 +35,7 @@ A simple task manager for personal and business life, organized by the PARA meth
 | T9 | Overdue and due-soon (0 to 2 days) highlighting |
 | T10 | Notes that expand and collapse |
 | T11 | Clickable email and phone |
+| T12 | Pick a project or area from a list, or add a new one; the Projects and Areas tabs filter by name |
 
 ### Ease of use (added ideas)
 | ID | Requirement |
@@ -104,7 +105,6 @@ Effort: Small, Medium or Large, relative to each other.
 | ID | Feature | Why it helps | Effort |
 |----|---------|--------------|--------|
 | R6 | Saved contacts, pick from a list | Update a phone number once for all linked tasks | Medium |
-| R7 | Project suggestions while typing | Avoids two spellings of one project | Small |
 | R8 | Personal / Business tags | Separates contexts as the list grows | Small |
 | R9 | Weekly email summary | Brings you back without checking | Medium |
 | R10 | Weekly review screen | Clear the Inbox and archive finished work | Medium |

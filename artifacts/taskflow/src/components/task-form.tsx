@@ -3,7 +3,7 @@ import type { TaskInput, TaskParaCategory, TaskPriority } from '@workspace/api-c
 import { ChevronDown, Pencil, Plus } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { BUCKETS, PRIORITIES, blankTask, cleanInput, sameInput } from '@/lib/tasks';
+import { BUCKETS, PRIORITIES, blankTask, cleanInput, sameInput, type Names } from '@/lib/tasks';
 import { cn } from '@/lib/utils';
 
 interface TaskFormProps {
@@ -14,11 +14,15 @@ interface TaskFormProps {
   onDraftChange?: (draft: TaskInput) => void;
   onCancel?: () => void;
   titleRef?: RefObject<HTMLInputElement | null>;
+  names: Names;
 }
+
+const NEW_PROJECT = '__new_project';
+const NEW_AREA = '__new_area';
 
 const hasDetails = (d: TaskInput) => !sameInput({ ...d, title: '' }, blankTask());
 
-export function TaskForm({ mode, initial, onSubmit, onDraftChange, onCancel, titleRef }: TaskFormProps) {
+export function TaskForm({ mode, initial, onSubmit, onDraftChange, onCancel, titleRef, names }: TaskFormProps) {
   const editing = mode === 'edit';
   const uid = useId();
   const [draft, setDraft] = useState(initial);
@@ -28,6 +32,28 @@ export function TaskForm({ mode, initial, onSubmit, onDraftChange, onCancel, tit
   const ownRef = useRef<HTMLInputElement>(null);
   const inputRef = titleRef ?? ownRef;
   const formRef = useRef<HTMLFormElement>(null);
+
+  const [adding, setAdding] = useState<typeof NEW_PROJECT | typeof NEW_AREA | null>(null);
+  const known = [...names.projects, ...names.areas, ...names.other];
+  // A name no task uses yet (being typed, or from a restored draft) is a new one.
+  const isNew = adding !== null || (draft.project !== '' && !known.includes(draft.project));
+
+  function pickName(value: string) {
+    if (value === NEW_PROJECT || value === NEW_AREA) {
+      setAdding(value);
+      change({ project: '', para_category: value === NEW_PROJECT ? '10_Projects' : '20_Areas' });
+      return;
+    }
+    setAdding(null);
+    const home: TaskParaCategory | null = names.projects.includes(value)
+      ? '10_Projects'
+      : names.areas.includes(value)
+        ? '20_Areas'
+        : null;
+    // Leave Resources and Archives where the person put them.
+    const movable = ['00_Inbox', '10_Projects', '20_Areas'].includes(draft.para_category);
+    change({ project: value, ...(home && movable ? { para_category: home } : {}) });
+  }
 
   const onDraftChangeRef = useRef(onDraftChange);
   onDraftChangeRef.current = onDraftChange;
@@ -60,13 +86,14 @@ export function TaskForm({ mode, initial, onSubmit, onDraftChange, onCancel, tit
     if (ok && !editing) {
       const blank = blankTask();
       setDraft(blank);
+      setAdding(null);
       onDraftChangeRef.current?.(blank);
       setOpen(false);
       inputRef.current?.focus();
     }
   }
 
-  const text = (key: 'project' | 'url' | 'delegatedTo' | 'contactName' | 'contactEmail' | 'contactPhone', label: string, extra: { placeholder?: string; type?: string; className?: string } = {}) => (
+  const text = (key: 'url' | 'delegatedTo' | 'contactName' | 'contactEmail' | 'contactPhone', label: string, extra: { placeholder?: string; type?: string; className?: string } = {}) => (
     <Field label={label} htmlFor={`${uid}-${key}`} className={extra.className}>
       <input
         id={`${uid}-${key}`}
@@ -200,7 +227,48 @@ export function TaskForm({ mode, initial, onSubmit, onDraftChange, onCancel, tit
               data-testid={`input-${mode}-dueDate`}
             />
           </Field>
-          {text('project', 'Project or area name', { placeholder: 'Website launch', className: 'sm:col-span-3' })}
+          <Field label="Project or area" htmlFor={`${uid}-project`} className="sm:col-span-3">
+            <select
+              id={`${uid}-project`}
+              value={adding ?? (isNew ? NEW_PROJECT : draft.project)}
+              onChange={(e) => pickName(e.target.value)}
+              className="field"
+              data-testid={`select-${mode}-project`}
+            >
+              <option value="">None</option>
+              {[
+                ['Projects', names.projects],
+                ['Areas', names.areas],
+                ['Other names', names.other],
+              ].map(([label, list]) =>
+                list.length > 0 ? (
+                  <optgroup key={label as string} label={label as string}>
+                    {(list as string[]).map((n) => (
+                      <option key={n} value={n}>{n}</option>
+                    ))}
+                  </optgroup>
+                ) : null,
+              )}
+              <option value={NEW_PROJECT}>+ New project...</option>
+              <option value={NEW_AREA}>+ New area...</option>
+            </select>
+            {isNew ? (
+              <input
+                type="text"
+                autoComplete="off"
+                autoFocus={adding !== null}
+                value={draft.project}
+                onChange={(e) => {
+                  setAdding((a) => a ?? NEW_PROJECT);
+                  change({ project: e.target.value });
+                }}
+                aria-label="New name"
+                placeholder={adding === NEW_AREA ? 'Name of the new area' : 'Name of the new project'}
+                className="field mt-2"
+                data-testid={`input-${mode}-project`}
+              />
+            ) : null}
+          </Field>
           {text('delegatedTo', 'Waiting on', { placeholder: 'Who is doing it?', className: 'sm:col-span-3' })}
           {text('url', 'Folder link or location on your computer', {
             placeholder: 'https://... or C:\\Documents\\...',

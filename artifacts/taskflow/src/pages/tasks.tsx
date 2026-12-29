@@ -29,6 +29,7 @@ import {
   inView,
   isWaiting,
   matchesSearch,
+  namesInUse,
   sameInput,
   toInput,
   type Glance,
@@ -74,6 +75,7 @@ export default function TasksPage({ me }: { me: Me }) {
   const [view, setView] = useState<View>('active');
   const [bucket, setBucket] = useState<Bucket>('ALL');
   const [priority, setPriority] = useState<Priority>('ALL');
+  const [name, setName] = useState('');
   const [query, setQuery] = useState('');
   const [glance, setGlance] = useState<Glance | null>(null);
   const [waitingOpen, setWaitingOpen] = useState(true);
@@ -89,7 +91,12 @@ export default function TasksPage({ me }: { me: Me }) {
   const editingId = editing?.task.id ?? null;
   const tasks = useMemo(() => data ?? [], [data]);
 
-  const { counts, bucketCounts, mine, waiting, total } = useMemo(() => {
+  const names = useMemo(() => namesInUse(tasks), [tasks]);
+  const showNames = bucket === '10_Projects' || bucket === '20_Areas';
+
+  const { counts, bucketCounts, nameCounts, mine, waiting, total } = useMemo(() => {
+    const nameCounts = new Map<string, number>();
+    if (name) nameCounts.set(name, 0);
     const counts = { overdue: 0, soon: 0, waiting: 0 };
     const bucketCounts: Record<string, number> = { ALL: 0 };
     const shown: Task[] = [];
@@ -107,25 +114,30 @@ export default function TasksPage({ me }: { me: Me }) {
         bucketCounts.ALL++;
         bucketCounts[t.para_category] = (bucketCounts[t.para_category] ?? 0) + 1;
       }
+      const inBucket = bucket === 'ALL' || t.para_category === bucket;
+      const own = t.project.trim();
+      if (fits && inBucket && own) nameCounts.set(own, (nameCounts.get(own) ?? 0) + 1);
       // A task being edited stays put, whatever the filters say.
-      if ((fits && (bucket === 'ALL' || t.para_category === bucket)) || t.id === editingId) shown.push(t);
+      if ((fits && inBucket && (!name || own === name)) || t.id === editingId) shown.push(t);
     }
     shown.sort(compareTasks);
     return {
       counts,
       bucketCounts,
+      nameCounts: [...nameCounts].sort(([a], [b]) => a.localeCompare(b)),
       mine: shown.filter((t) => !isWaiting(t)),
       waiting: shown.filter(isWaiting),
       total: shown.length,
     };
     // `day` is here so due dates are worked out again after midnight.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tasks, view, bucket, priority, query, glance, editingId, day]);
+  }, [tasks, view, bucket, priority, name, query, glance, editingId, day]);
 
-  const filtered = bucket !== 'ALL' || priority !== 'ALL' || query.trim() !== '' || glance !== null;
+  const filtered = name !== '' || bucket !== 'ALL' || priority !== 'ALL' || query.trim() !== '' || glance !== null;
 
   function clearFilters() {
     setBucket('ALL');
+    setName('');
     setPriority('ALL');
     setQuery('');
     setGlance(null);
@@ -190,6 +202,7 @@ export default function TasksPage({ me }: { me: Me }) {
       !inView(saved, view) ||
       (bucket !== 'ALL' && saved.para_category !== bucket) ||
       (priority !== 'ALL' && saved.priority !== priority) ||
+      (name !== '' && saved.project.trim() !== name) ||
       !matchesSearch(saved, query) ||
       (glance !== null && !glanceOf(saved)[glance]);
     toast.success(`Added to ${bucketOf(saved.para_category).label}`, {
@@ -251,6 +264,7 @@ export default function TasksPage({ me }: { me: Me }) {
       {editing && t.id === editing.task.id ? (
         <TaskForm
           mode="edit"
+          names={names}
           initial={editing.start}
           onSubmit={saveEdit}
           onDraftChange={(d) => {
@@ -294,6 +308,7 @@ export default function TasksPage({ me }: { me: Me }) {
       <div ref={captureBox}>
         <TaskForm
           mode="capture"
+          names={names}
           initial={firstDraft}
           onSubmit={addTask}
           onDraftChange={(d) => saveDraft(me.id, d)}
@@ -316,6 +331,7 @@ export default function TasksPage({ me }: { me: Me }) {
                 aria-pressed={on}
                 onClick={(e) => {
                   setBucket(b.value);
+                  setName('');
                   e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center' });
                 }}
                 data-testid={`tab-bucket-${b.value}`}
@@ -404,6 +420,25 @@ export default function TasksPage({ me }: { me: Me }) {
                 </select>
               </label>
             </div>
+            {showNames && nameCounts.length > 0 ? (
+              <div role="group" aria-label={bucket === '10_Projects' ? 'Project' : 'Area'} className="flex flex-wrap gap-2">
+                {[['', 'All'] as const, ...nameCounts.map(([n, c]) => [n, `${n} (${c})`] as const)].map(([value, label]) => (
+                  <button
+                    key={value || 'all'}
+                    type="button"
+                    aria-pressed={name === value}
+                    onClick={() => setName(value)}
+                    className={cn(
+                      'min-h-9 max-w-full break-words rounded-full px-3 text-sm font-medium',
+                      name === value ? 'bg-primary text-primary-foreground' : 'bg-secondary hover:bg-felt',
+                    )}
+                    data-testid="button-name-filter"
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            ) : null}
             {glance ? (
               <p className="flex flex-wrap items-center gap-x-2 text-[0.9375rem]">
                 Showing only {GLANCE_LABEL[glance]}.
