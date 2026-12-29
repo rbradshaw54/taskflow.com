@@ -36,6 +36,7 @@ A simple task manager for personal and business life, organized by the PARA meth
 | T10 | Notes that expand and collapse |
 | T11 | Clickable email and phone |
 | T12 | Pick a project or area from a list, or add a new one; the Projects and Areas tabs filter by name |
+| T13 | Manage projects and areas: add, rename and delete names without deleting tasks |
 
 ### Ease of use (added ideas)
 | ID | Requirement |

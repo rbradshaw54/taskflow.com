@@ -129,6 +129,44 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/AdminUser" }
+  /projects:
+    get:
+      operationId: listProjects
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/ProjectName" } }
+    post:
+      operationId: createProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProjectName" }
+      responses:
+        "204": { description: Done }
+  /projects/rename:
+    post:
+      operationId: renameProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProjectRename" }
+      responses:
+        "204": { description: Done }
+  /projects/delete:
+    post:
+      operationId: deleteProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProjectRemoval" }
+      responses:
+        "204": { description: Done }
 components:
   schemas:
     HealthStatus:
@@ -224,3 +262,20 @@ components:
       properties:
         role: { type: string, enum: [admin, user] }
         disabled: { type: boolean }
+    ProjectName:
+      type: object
+      required: [name, kind]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 1000 }
+        kind: { type: string, enum: [project, area] }
+    ProjectRename:
+      type: object
+      required: [from, to]
+      properties:
+        from: { type: string, minLength: 1, maxLength: 1000 }
+        to: { type: string, minLength: 1, maxLength: 1000 }
+    ProjectRemoval:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string, minLength: 1, maxLength: 1000 }

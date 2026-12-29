@@ -37,3 +37,14 @@ export const tasksTable = pgTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.id] }), index("tasks_user_idx").on(t.userId)],
 );
+
+/** Project and area names a person saved, including ones no task uses yet. */
+export const projectsTable = pgTable(
+  "project_names",
+  {
+    userId: text("user_id").notNull().references(() => usersTable.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    kind: text("kind", { enum: ["project", "area"] }).notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.name] })],
+);

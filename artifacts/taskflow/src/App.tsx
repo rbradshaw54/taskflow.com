@@ -17,6 +17,7 @@ import BackupPage from '@/pages/backup';
 import HelpPage from '@/pages/help';
 import LandingPage from '@/pages/landing';
 import NotFound from '@/pages/not-found';
+import ProjectsPage from '@/pages/projects';
 import TasksPage from '@/pages/tasks';
 
 // Resolves the key from window.location.hostname so the same build serves
@@ -57,6 +58,7 @@ function HomeRedirect() {
 }
 
 const TasksRoute = () => <SignedIn>{(me) => <TasksPage key={me.id} me={me} />}</SignedIn>;
+const ProjectsRoute = () => <SignedIn>{() => <ProjectsPage />}</SignedIn>;
 const BackupRoute = () => <SignedIn>{() => <BackupPage />}</SignedIn>;
 const HelpRoute = () => <SignedIn>{() => <HelpPage />}</SignedIn>;
 const AdminRoute = () => <SignedIn>{(me) => <AdminPage me={me} />}</SignedIn>;
@@ -124,6 +126,7 @@ function ClerkProviderWithRoutes() {
             <Route path="/sign-in/*?" component={SignInPage} />
             <Route path="/sign-up/*?" component={SignUpPage} />
             <Route path="/tasks" component={TasksRoute} />
+            <Route path="/projects" component={ProjectsRoute} />
             <Route path="/backup" component={BackupRoute} />
             <Route path="/help" component={HelpRoute} />
             <Route path="/admin" component={AdminRoute} />

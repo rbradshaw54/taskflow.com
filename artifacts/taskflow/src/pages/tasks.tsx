@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  useListProjects,
   useListTasks,
   type Me,
   type Task,
@@ -91,7 +92,8 @@ export default function TasksPage({ me }: { me: Me }) {
   const editingId = editing?.task.id ?? null;
   const tasks = useMemo(() => data ?? [], [data]);
 
-  const names = useMemo(() => namesInUse(tasks), [tasks]);
+  const { data: savedNames } = useListProjects();
+  const names = useMemo(() => namesInUse(tasks, savedNames), [tasks, savedNames]);
   const showNames = bucket === '10_Projects' || bucket === '20_Areas';
 
   const { counts, bucketCounts, nameCounts, mine, waiting, total } = useMemo(() => {

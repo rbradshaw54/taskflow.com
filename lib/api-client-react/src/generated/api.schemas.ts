@@ -189,3 +189,41 @@ export interface AdminUserUpdate {
   disabled?: boolean;
 }
 
+export type ProjectNameKind = typeof ProjectNameKind[keyof typeof ProjectNameKind];
+
+
+export const ProjectNameKind = {
+  project: 'project',
+  area: 'area',
+} as const;
+
+export interface ProjectName {
+  /**
+     * @minLength 1
+     * @maxLength 1000
+     */
+  name: string;
+  kind: ProjectNameKind;
+}
+
+export interface ProjectRename {
+  /**
+     * @minLength 1
+     * @maxLength 1000
+     */
+  from: string;
+  /**
+     * @minLength 1
+     * @maxLength 1000
+     */
+  to: string;
+}
+
+export interface ProjectRemoval {
+  /**
+     * @minLength 1
+     * @maxLength 1000
+     */
+  name: string;
+}
+

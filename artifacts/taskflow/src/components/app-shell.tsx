@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useClerk } from '@clerk/react';
 import type { Me } from '@workspace/api-client-react';
-import { ChevronDown, CircleHelp, HardDriveDownload, ListTodo, LogOut, Menu, Users } from 'lucide-react';
+import { ChevronDown, CircleHelp, FolderKanban, HardDriveDownload, ListTodo, LogOut, Menu, Users } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 
 import { Brand } from '@/components/brand';
@@ -21,6 +21,7 @@ export function AppShell({ me, children }: { me: Me; children: ReactNode }) {
 
   const links = [
     { href: '/tasks', label: 'Tasks', icon: ListTodo },
+    { href: '/projects', label: 'Projects', icon: FolderKanban },
     { href: '/backup', label: 'Backup and data', icon: HardDriveDownload },
     { href: '/help', label: 'Help', icon: CircleHelp },
     ...(me.role === 'admin' ? [{ href: '/admin', label: 'Admin', icon: Users }] : []),

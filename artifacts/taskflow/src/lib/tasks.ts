@@ -1,4 +1,5 @@
 import type {
+  ProjectName,
   Task,
   TaskInput,
   TaskParaCategory,
@@ -50,16 +51,19 @@ export interface Names {
 }
 
 /** Every project or area name in use, grouped by the tasks that carry it. */
-export function namesInUse(tasks: Task[]): Names {
+export function namesInUse(tasks: Task[], saved: ProjectName[] = []): Names {
   const found = new Map<string, Set<string>>();
+  for (const s of saved) found.set(s.name, new Set());
+  const chosen = new Map(saved.map((s) => [s.name, s.kind]));
   for (const t of tasks) {
     const name = t.project.trim();
     if (name) found.set(name, (found.get(name) ?? new Set()).add(t.para_category));
   }
   const names: Names = { projects: [], areas: [], other: [] };
   for (const [name, buckets] of [...found].sort(([a], [b]) => a.localeCompare(b))) {
-    if (buckets.has('10_Projects')) names.projects.push(name);
-    else if (buckets.has('20_Areas')) names.areas.push(name);
+    const kind = chosen.get(name);
+    if (kind === 'project' || (!kind && buckets.has('10_Projects'))) names.projects.push(name);
+    else if (kind === 'area' || buckets.has('20_Areas')) names.areas.push(name);
     else names.other.push(name);
   }
   return names;

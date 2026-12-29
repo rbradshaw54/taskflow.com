@@ -219,3 +219,56 @@ export const UpdateAdminUserResponse = zod.object({
 })
 
 
+export const listProjectsResponseNameMin = 1;
+export const listProjectsResponseNameMax = 1000;
+
+
+
+export const ListProjectsResponseItem = zod.object({
+  "name": zod.string().min(listProjectsResponseNameMin).max(listProjectsResponseNameMax),
+  "kind": zod.enum(['project', 'area'])
+})
+export const ListProjectsResponse = zod.array(ListProjectsResponseItem)
+
+
+export const createProjectBodyNameMin = 1;
+export const createProjectBodyNameMax = 1000;
+
+
+
+export const CreateProjectBody = zod.object({
+  "name": zod.string().min(createProjectBodyNameMin).max(createProjectBodyNameMax),
+  "kind": zod.enum(['project', 'area'])
+})
+
+export const CreateProjectResponse = zod.void()
+
+
+export const renameProjectBodyFromMin = 1;
+export const renameProjectBodyFromMax = 1000;
+
+export const renameProjectBodyToMin = 1;
+export const renameProjectBodyToMax = 1000;
+
+
+
+export const RenameProjectBody = zod.object({
+  "from": zod.string().min(renameProjectBodyFromMin).max(renameProjectBodyFromMax),
+  "to": zod.string().min(renameProjectBodyToMin).max(renameProjectBodyToMax)
+})
+
+export const RenameProjectResponse = zod.void()
+
+
+export const deleteProjectBodyNameMin = 1;
+export const deleteProjectBodyNameMax = 1000;
+
+
+
+export const DeleteProjectBody = zod.object({
+  "name": zod.string().min(deleteProjectBodyNameMin).max(deleteProjectBodyNameMax)
+})
+
+export const DeleteProjectResponse = zod.void()
+
+
