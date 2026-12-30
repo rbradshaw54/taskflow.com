@@ -1,6 +1,6 @@
 # TaskFlow: Master Requirements List
 
-Features and roadmap. Last updated December 29, 2026.
+Features and roadmap. Last updated December 30, 2026.
 
 ## 1. What TaskFlow is
 
@@ -83,6 +83,7 @@ Effort: Small, Medium or Large, relative to each other.
 | R15 | Contacts with categories (personal, business, colleague, contractor and others); pick a contact on a task and filter by category. Builds on R6 | Keeps people organized and quick to find | Medium |
 | R16 | Notes, separate from tasks (on hold until their use is decided; details below) | Keeps information that needs no action out of the task list | Medium |
 | R17 | "Hey Siri" capture on iPhone: say a task and it goes to the Inbox, using an iPhone Shortcut and a secure private link to your account. Needs a one-time setup and an internet connection | TaskFlow replaces Reminders as the place to jot things down | Medium |
+| R18 | Simple schedule (calendar) view of what is due in a month, such as bills or high priority items (details below) | Shows what is coming at a glance | Medium |
 
 #### R13: Morning suggestions
 
@@ -117,6 +118,22 @@ Effort: Small, Medium or Large, relative to each other.
 - A task can be turned into a note, or back. Existing items stay tasks until changed.
 
 **To decide:** what notes are used for, how they differ from Resources and from the note field on a task, and whether they link to tasks or projects.
+
+#### R18: Schedule view
+
+**Requirement:** a simple screen that shows what is due in a chosen month, for example "bills this month" or "high priority this month".
+
+**Proposed details**
+- A list grouped by date, not a busy calendar grid, so it reads well on a phone.
+- Starts on the current month, with buttons for the previous and next month.
+- Quick filters: all, high priority, bills.
+- Overdue items appear at the top.
+- Uses the due date already on each task; tasks without one are left out.
+- To find bills, add an optional "Bill" mark on a task.
+
+**To decide:** whether a month grid is also wanted.
+
+**Related:** works best with R1 (recurring tasks), so monthly bills appear without retyping. R12 is different: it sends due dates to your phone's or computer's calendar.
 
 ### Later
 | ID | Feature | Why it helps | Effort |

@@ -6,13 +6,13 @@ id = "Z2iR42SPdXQ8d4Ne6nEWy"
 uri = "file://MASTER_REQUIREMENTS.md"
 type = "text"
 title = "TaskFlow Master Requirements List"
-description = "Adds Siri capture (R17)"
+description = "Adds the schedule view (R18)"
 logical_id = "105e778a-8864-41c6-9c2f-c34257a42a47"
-content_hash = "sha256:070f10bfb1f6f10a85610a90c895d5127407c9801dec34a5082cfac4f7928ec1"
-size = 7588
-mtime_ms = 1798662820890
-storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:496c02e6-2037-4300-b188-217a080af729/105e778a-8864-41c6-9c2f-c34257a42a47/dc64125f-51b2-43f4-b64c-9de025c17284"
-storage_version_token = "1798662821261425"
+content_hash = "sha256:3814a05d009a8427c8d7a8f9a5644cb5080bccb5d40809800c44a6d7f91e56c9"
+size = 8530
+mtime_ms = 1798668913570
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:496c02e6-2037-4300-b188-217a080af729/105e778a-8864-41c6-9c2f-c34257a42a47/c2f2cabf-b2b8-4b52-b966-e8b8da2e0e63"
+storage_version_token = "1798668914008965"
 content_type = "text/markdown"
 
 [[outputs]]
