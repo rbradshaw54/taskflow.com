@@ -82,6 +82,7 @@ Effort: Small, Medium or Large, relative to each other.
 | R14 | Affirmation message at each log in, such as "Leave your mark on the world" | Starts each visit on an encouraging note | Small |
 | R15 | Contacts with categories (personal, business, colleague, contractor and others); pick a contact on a task and filter by category. Builds on R6 | Keeps people organized and quick to find | Medium |
 | R16 | Notes, separate from tasks (on hold until their use is decided; details below) | Keeps information that needs no action out of the task list | Medium |
+| R17 | "Hey Siri" capture on iPhone: say a task and it goes to the Inbox, using an iPhone Shortcut and a secure private link to your account. Needs a one-time setup and an internet connection | TaskFlow replaces Reminders as the place to jot things down | Medium |
 
 #### R13: Morning suggestions
 
