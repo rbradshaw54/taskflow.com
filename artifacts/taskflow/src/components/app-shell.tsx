@@ -36,70 +36,72 @@ export function AppShell({ me, children }: { me: Me; children: ReactNode }) {
       >
         Skip to content
       </a>
-      <header className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Link href="/tasks" aria-label="TaskFlow, go to tasks" className="rounded-lg" data-testid="link-home">
-          <Brand />
-        </Link>
+      <header className="sticky top-0 z-40 border-b bg-background">
+        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-4 px-4 sm:px-6">
+          <Link href="/tasks" aria-label="TaskFlow, go to tasks" className="rounded-lg" data-testid="link-home">
+            <Brand />
+          </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-          {links.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={location === href ? 'page' : undefined}
-              data-testid={`link-nav-${href.slice(1)}`}
-              className={cn(
-                'rounded-lg px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:bg-felt',
-                location === href ? 'text-foreground underline decoration-accent decoration-[3px] underline-offset-8' : 'text-muted-foreground',
-              )}
+          <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+            {links.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={location === href ? 'page' : undefined}
+                data-testid={`link-nav-${href.slice(1)}`}
+                className={cn(
+                  'rounded-lg px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:bg-felt',
+                  location === href ? 'text-foreground underline decoration-accent decoration-[3px] underline-offset-8' : 'text-muted-foreground',
+                )}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label="Menu and account"
+              data-testid="button-account-menu"
+              className="flex min-h-11 max-w-[11rem] items-center gap-2 rounded-lg px-2 text-[0.9375rem] font-medium transition-colors hover:bg-felt"
             >
-              {label}
-            </Link>
-          ))}
-        </nav>
-
-        <DropdownMenu>
-          <DropdownMenuTrigger
-            aria-label="Menu and account"
-            data-testid="button-account-menu"
-            className="flex min-h-11 max-w-[11rem] items-center gap-2 rounded-lg px-2 text-[0.9375rem] font-medium transition-colors hover:bg-felt"
-          >
-            <span className="hidden truncate md:inline">{who}</span>
-            <ChevronDown className="hidden size-4 shrink-0 md:block" aria-hidden="true" />
-            <Menu className="size-6 md:hidden" aria-hidden="true" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-64 rounded-xl p-2">
-            <div className="px-2 pb-2 pt-1">
-              {me.name.trim() ? (
-                <p className="truncate font-semibold" data-testid="text-user-name">{me.name}</p>
-              ) : null}
-              <p className="truncate text-sm text-muted-foreground" data-testid="text-user-email">{me.email}</p>
-            </div>
-            <DropdownMenuSeparator />
-            <div className="md:hidden">
-              {links.map(({ href, label, icon: Icon }) => (
-                <DropdownMenuItem
-                  key={href}
-                  onSelect={() => setLocation(href)}
-                  className={cn('min-h-11 gap-3 text-base', location === href && 'font-semibold')}
-                  data-testid={`menu-nav-${href.slice(1)}`}
-                >
-                  <Icon className="size-4" aria-hidden="true" />
-                  {label}
-                </DropdownMenuItem>
-              ))}
+              <span className="hidden truncate md:inline">{who}</span>
+              <ChevronDown className="hidden size-4 shrink-0 md:block" aria-hidden="true" />
+              <Menu className="size-6 md:hidden" aria-hidden="true" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-64 rounded-xl p-2">
+              <div className="px-2 pb-2 pt-1">
+                {me.name.trim() ? (
+                  <p className="truncate font-semibold" data-testid="text-user-name">{me.name}</p>
+                ) : null}
+                <p className="truncate text-sm text-muted-foreground" data-testid="text-user-email">{me.email}</p>
+              </div>
               <DropdownMenuSeparator />
-            </div>
-            <DropdownMenuItem
-              onSelect={() => void signOut({ redirectUrl: homeUrl })}
-              className="min-h-11 gap-3 text-base md:min-h-10 md:text-[0.9375rem]"
-              data-testid="button-sign-out"
-            >
-              <LogOut className="size-4" aria-hidden="true" />
-              Sign out
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+              <div className="md:hidden">
+                {links.map(({ href, label, icon: Icon }) => (
+                  <DropdownMenuItem
+                    key={href}
+                    onSelect={() => setLocation(href)}
+                    className={cn('min-h-11 gap-3 text-base', location === href && 'font-semibold')}
+                    data-testid={`menu-nav-${href.slice(1)}`}
+                  >
+                    <Icon className="size-4" aria-hidden="true" />
+                    {label}
+                  </DropdownMenuItem>
+                ))}
+                <DropdownMenuSeparator />
+              </div>
+              <DropdownMenuItem
+                onSelect={() => void signOut({ redirectUrl: homeUrl })}
+                className="min-h-11 gap-3 text-base md:min-h-10 md:text-[0.9375rem]"
+                data-testid="button-sign-out"
+              >
+                <LogOut className="size-4" aria-hidden="true" />
+                Sign out
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </header>
       <main id="main" className="mx-auto max-w-4xl px-3 pb-28 pt-4 sm:px-6 sm:pt-6">
         {children}

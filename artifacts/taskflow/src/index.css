@@ -395,3 +395,8 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Keeps fields scrolled into view from hiding under the fixed top bar. */
+html {
+  scroll-padding-top: 5rem;
+}
