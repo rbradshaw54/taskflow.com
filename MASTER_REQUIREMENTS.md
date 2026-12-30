@@ -81,6 +81,7 @@ Effort: Small, Medium or Large, relative to each other.
 | R13 | Morning suggestions: a suggested group of tasks and/or top 3 projects (details below) | Decides where to start, without reading the whole list | Large |
 | R14 | Affirmation message at each log in, such as "Leave your mark on the world" | Starts each visit on an encouraging note | Small |
 | R15 | Contacts with categories (personal, business, colleague, contractor and others); pick a contact on a task and filter by category. Builds on R6 | Keeps people organized and quick to find | Medium |
+| R16 | Notes, separate from tasks (on hold until their use is decided; details below) | Keeps information that needs no action out of the task list | Medium |
 
 #### R13: Morning suggestions
 
@@ -103,6 +104,18 @@ Effort: Small, Medium or Large, relative to each other.
 **To decide:** simple scoring rules or AI; on screen only or also by email.
 
 **Related:** builds on R2 (Today view).
+
+#### R16: Notes
+
+**Status:** not to be built until we have decided how notes should be used.
+
+**Ideas discussed**
+- Mark an item as a Task or a Note when adding or editing it.
+- A Notes tab to the right of Archives shows all notes, each labeled with where it belongs.
+- Notes stay out of the task list and have no due date, priority or Done button.
+- A task can be turned into a note, or back. Existing items stay tasks until changed.
+
+**To decide:** what notes are used for, how they differ from Resources and from the note field on a task, and whether they link to tasks or projects.
 
 ### Later
 | ID | Feature | Why it helps | Effort |
